@@ -1,0 +1,76 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Crash Game APK Builder\n",
+        "এই নোটবুকটি দিয়ে সহজেই Python (Kivy) কোড থেকে অ্যান্ড্রয়েড APK তৈরি করতে পারবেন।"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "# ১. প্রয়োজনীয় এনভায়রনমেন্ট ও টুলস সেটআপ\n",
+        "!pip install buildozer cython==0.29.33\n",
+        "!sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev\n",
+        "!yes | buildozer init"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "# ২. buildozer.spec ফাইল অটো-কনফিগার করা\n",
+        "spec_content = '''[app]\n",
+        "title = My Crash Game\n",
+        "package.name = crashgame\n",
+        "package.domain = org.test\n",
+        "source.dir = .\n",
+        "source.include_exts = py,png,jpg,kv,atlas\n",
+        "version = 0.1\n",
+        "requirements = python3,kivy\n",
+        "orientation = portrait\n",
+        "fullscreen = 1\n",
+        "android.permissions = INTERNET\n",
+        "android.api = 33\n",
+        "android.minapi = 21\n",
+        "android.ndk = 25b\n",
+        "p4a.branch = master\n",
+        "[buildozer]\n",
+        "log_level = 2\n",
+        "warn_on_root = 1\n",
+        "'''\n",
+        "with open('buildozer.spec', 'w') as f:\n",
+        "    f.write(spec_content)\n",
+        "print('buildozer.spec ফাইলটি সফলভাবে কনফিগার করা হয়েছে!')"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {},
+      "outputs": [],
+      "source": [
+        "# ৩. ফাইনাল APK তৈরি করা\n",
+        "!yes | buildozer android debug"
+      ]
+    }
+  ]
+}
